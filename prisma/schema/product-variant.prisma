@@ -1,0 +1,21 @@
+model ProductVariant {
+  id        String      @id @default(cuid())
+  sku       String      @unique
+  price     Float
+  stock     Int
+
+  product   Product     @relation(fields: [productId], references: [id])
+  productId String      @map("product_id")
+
+  size      ProductSize?  @relation(fields: [sizeId], references: [id])
+  sizeId    String?       @map("size_id")
+
+  pizzaType PizzaType?   @relation(fields: [pizzaTypeId], references: [id])
+  pizzaTypeId String?    @map("pizza_type_id")
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt      @map("updated_at")
+
+  @@unique([productId, sizeId, pizzaTypeId])
+  @@map("product_variants")
+}

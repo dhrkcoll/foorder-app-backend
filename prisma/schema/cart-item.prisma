@@ -1,0 +1,14 @@
+model CartItem {
+  id        String   @id @default(cuid())
+  cart      Cart     @relation(fields: [cartId], references: [id])
+  cartId    String   @map("cart_id")
+
+  productId String   @map("product_id")
+  quantity  Int      @map("quantity")
+
+  ingredients Ingredient[]
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+  @@map("cart_item")
+}

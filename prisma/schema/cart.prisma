@@ -1,0 +1,15 @@
+model Cart {
+  id        String   @id @default(cuid())
+
+  user      User?    @relation(fields: [userId], references: [id])
+  userId    String?  @unique @map("user_id")
+
+  cartToken String   @map("cart_token")
+  cartItems CartItem[]
+  totalPrice Float   @map("total_price")
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt      @map("updated_at")
+
+  @@map("carts")
+}

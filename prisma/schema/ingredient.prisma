@@ -1,0 +1,14 @@
+model Ingredient {
+  id        String      @id @default(cuid())
+
+  name      String
+  price     Float
+  image     String?
+
+  products  Product[]
+  cartItems CartItem[]
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+  @@map("ingredients")
+}

@@ -1,0 +1,28 @@
+model Order {
+  id        String   @id @default(cuid())
+
+  user      User?    @relation(fields: [userId], references: [id])
+  userId    String?  @map("user_id")
+
+  cartToken String   @map("cart_token")
+  fullName  String   @map("full_name")
+  email     String
+  phone     String
+  address   String
+  comments  String?
+  totalPrice Float   @default(0.0) @map("total_price")
+  status    OrderStatus @default(PENDING)
+
+  stripePaymentIntentId String?  @unique @map("stripe_payment_intent_id")
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt      @map("updated_at")
+
+  @@map("orders")
+}
+
+enum OrderStatus {
+  PENDING
+  COMPLETED
+  CANCELLED
+}
