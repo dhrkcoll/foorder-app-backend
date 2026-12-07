@@ -3,7 +3,9 @@ model CartItem {
   cart      Cart     @relation(fields: [cartId], references: [id])
   cartId    String   @map("cart_id")
 
-  productId String   @map("product_id")
+  productVariantId  String   @map("product_variant_id")
+  productVariant ProductVariant @relation(fields: [productVariantId], references: [id])
+
   quantity  Int      @map("quantity")
 
   ingredients Ingredient[]

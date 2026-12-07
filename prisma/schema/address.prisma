@@ -1,0 +1,18 @@
+model Address {
+  id        String   @id @default(cuid())
+
+  street    String
+  house     String
+  entrance  String?
+  appartment String?
+  floor String?
+  formattedAddress String?
+  time      String?  // "10:00-22:00"
+
+  storeId   String
+  store     Store   @relation(fields: [storeId], references: [id])
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt      @map("updated_at")
+  @@map("addresses")
+}

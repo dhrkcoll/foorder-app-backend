@@ -1,0 +1,63 @@
+// model User {
+//   id        String      @id @default(cuid())
+
+//   username  String?      @unique
+//   email     String?      @unique
+//   password  String?
+//   verified  DateTime?
+//   isActivated  Boolean     @default(false) @map("is_activated")
+//   activationLink String?  @map("activation_link")
+
+//   phone String?         @unique @map("phone")
+//   isPhoneVerified Boolean @default(false) @map("is_phone_verified")
+//   phoneVerifications PhoneVerification[]
+
+//   firstName String?     @map("first_name")
+//   lastName  String?     @map("last_name")
+//   telegramId BigInt?       @unique @map("telegram_id")
+
+//   photo_url    String?
+//   role      UserRole    @default(USER)
+
+//   cart      Cart[]
+//   orders    Order[]
+
+//   provider  String?
+//   providerId String?    @map("provider_id")
+
+//   refreshToken RefreshToken[]
+
+//   userAddresses UserAddress[]
+
+//   createdAt DateTime @default(now()) @map("created_at")
+//   updatedAt DateTime @updatedAt      @map("updated_at")
+
+//   @@map("users")
+// }
+
+// enum UserRole {
+//   USER
+//   ADMIN
+// }
+// model PhoneVerification {
+//   id        String   @id @default(cuid())
+//   phone     String   @unique // E.164
+//   code      String   // ХЕШ кода, не plaintext!
+//   expiresAt DateTime  @map("expires_at")
+//   attempts  Int      @default(0)
+//   userId    String?  @db.VarChar(255)
+//   user      User?    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+//   @@index([phone])
+//   @@map("phone_verifications")
+// }
+// model RefreshToken {
+//   id        String      @id @default(cuid())
+//   user      User     @relation(fields: [userId], references: [id])
+//   userId    String      @map("user_id")
+//   refreshToken String  @map("refresh_token")
+
+//   createdAt DateTime @default(now()) @map("created_at")
+//   updatedAt DateTime @updatedAt @map("updated_at")
+//   @@map("refresh_tokens")
+// }

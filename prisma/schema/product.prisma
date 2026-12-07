@@ -1,9 +1,10 @@
 model Product {
   id          String   @id @default(cuid())
   name        String
-  price       Float?
   description String?
 
+  rating      Float?
+  cookingTime Float? @map("cooking_time")
   images      ProductImage[]
 
   ingredients Ingredient[]
@@ -27,3 +28,4 @@ model ProductImage {
 
   @@map("product_images")
 }
+

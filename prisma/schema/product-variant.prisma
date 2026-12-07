@@ -1,8 +1,13 @@
 model ProductVariant {
   id        String      @id @default(cuid())
-  sku       String      @unique
+  sku       String?      @unique
   price     Float
-  stock     Int
+  stock     Int?
+
+  calories      Float?
+  protein       Float?
+  carbs         Float?
+  fats          Float?
 
   product   Product     @relation(fields: [productId], references: [id])
   productId String      @map("product_id")
@@ -12,6 +17,8 @@ model ProductVariant {
 
   pizzaType PizzaType?   @relation(fields: [pizzaTypeId], references: [id])
   pizzaTypeId String?    @map("pizza_type_id")
+
+  cartItems CartItem[]
 
   createdAt DateTime @default(now()) @map("created_at")
   updatedAt DateTime @updatedAt      @map("updated_at")

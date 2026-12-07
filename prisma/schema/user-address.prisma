@@ -1,0 +1,20 @@
+model UserAddress {
+  id        String   @id @default(cuid())
+
+  street    String
+  house     String
+  appartment String?
+  entrance  String?
+  floor     String?
+  formattedAddress String?
+
+  cityId    String
+  city      City   @relation(fields: [cityId], references: [id])
+
+  userId    String
+  user      User   @relation(fields: [userId], references: [id])
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt      @map("updated_at")
+  @@map("user_addresses")
+}
